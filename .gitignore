@@ -1,0 +1,5 @@
+# ureq-proto reference checkout (scripts/fetch_ureq.sh)
+third_party/ureq/
+# cargo output of the differential test and the recovery witnesses
+scripts/ureq/target/
+__pycache__/

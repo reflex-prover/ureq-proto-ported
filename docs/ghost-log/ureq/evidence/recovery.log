@@ -1,0 +1,6 @@
+ureq-proto @ 057355afe496147a3132137199b001d640d132ce
+   Compiling ureq-reflex-diff v0.1.0 (WORK/ureq-proto/reflex/cases/ureq-proto-ported/scripts/ureq)
+    Finished `dev` profile [unoptimized] target(s) in 0.39s
+     Running `WORK/ureq-proto/target/debug/recovery`
+F8: CONNECT without an authority panics
+recovery paths R1 to R12 behave as recorded

@@ -1,0 +1,4 @@
+url=https://github.com/algesten/ureq-proto
+commit=057355afe496147a3132137199b001d640d132ce
+describe=0.7.2-post
+crate=ureq-proto

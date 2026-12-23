@@ -1,0 +1,21 @@
+[package]
+name = "ureq-reflex-diff"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "diff"
+path = "diff.rs"
+
+[[bin]]
+name = "recovery"
+path = "recovery.rs"
+
+[dependencies]
+ureq-proto = { path = "../../third_party/ureq" }
+http = "1"
+httparse = "1"
+
+[profile.dev]
+debug = 0

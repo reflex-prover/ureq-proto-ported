@@ -1,0 +1,53 @@
+Verus
+  Version: 0.2026.12.20.7c69201
+  Profile: release
+  Platform: linux_x86_64
+  Toolchain: 1.100.1-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+
+reflex c7ccd6d1f5058647e57bd0b5d09516e617fb9489
+case 1ae222518b3c0e994eb990c0126adce73b086109
+verification results:: 621 verified, 0 errors
+1833 functions
+## ureq: 13 steps (vocabulary: inv `::(prepared|sending|awaiting|sending_body|receiving|reading|over)$`, growth ['did', 'kept'], send ['sent_gains', 'sent_same'], recv ['recvd_gains', 'recvd_same'])
+
+| step | inv | growth | send | recv | where |
+|---|---|---|---|---|---|
+| `try_read_100` | `awaiting` | `did`, `kept` | `sent_gains`, `sent_same` | `recvd_gains`, `recvd_same` | `src/ports/ureq/client/await100.rs:26` |
+| `absolute_form` | `prepared` | `kept` | `sent_same` | `recvd_same` | `src/ports/ureq/client/prepare.rs:148` |
+| `allow_non_standard_methods` | `prepared` | `kept` | `sent_same` | `recvd_same` | `src/ports/ureq/client/prepare.rs:141` |
+| `force_send_body` | `prepared` | `kept` | `sent_same` | `recvd_same` | `src/ports/ureq/client/prepare.rs:178` |
+| `header` | `prepared` | `kept` | `sent_same` | `recvd_same` | `src/ports/ureq/client/prepare.rs:157` |
+| `read` | `reading` | `kept` | `sent_gains`, `sent_same` | `recvd_gains`, `recvd_same` | `src/ports/ureq/client/recvbody.rs:31` |
+| `stop_on_chunk_boundary` | `reading` | `kept` | `sent_same` | `recvd_same` | `src/ports/ureq/client/recvbody.rs:60` |
+| `force_recv_body` | `receiving` | `did` | `sent_gains` | `recvd_gains` | `src/ports/ureq/client/recvresp.rs:340` |
+| `try_response` | `receiving` | `kept` | `sent_gains`, `sent_same` | `recvd_gains`, `recvd_same` | `src/ports/ureq/client/recvresp.rs:47` |
+| `as_new_call` | `over`, `prepared` | `kept` | `sent_same` | `recvd_same` | `src/ports/ureq/client/redirect.rs:22` |
+| `consume_direct_write` | `sending_body` | `did`, `kept` | `sent_gains`, `sent_same` | `recvd_gains`, `recvd_same` | `src/ports/ureq/client/sendbody.rs:68` |
+| `write` | `sending_body` | `did`, `kept` | `sent_gains`, `sent_same` | `recvd_gains`, `recvd_same` | `src/ports/ureq/client/sendbody.rs:20` |
+| `write` | `sending` | `did`, `kept` | `sent_gains`, `sent_same` | `recvd_gains`, `recvd_same` | `src/ports/ureq/client/sendreq.rs:41` |
+
+I/O-like definitions the postconditions reach: io_ok, io_same, outputs, receiving, recvd_gains, recvd_same, sending, sending_body, sends_between, sent_gains, sent_same
+
+step contracts: no new gap (0 listed)
+audit surface matches the index (271 items, 8 roots, 43 entry points, 3 host-trait methods)
+ureq: StateMatch format ok (14 fields: 1 code, 13 replay, 0 mixed)
+| `State` field | Source | View reads | Tie | Clauses, when, relation |
+|---|---|---|---|---|
+| `req` | replay | `self.s().req` | `state_match` | `req`: when: from the end of the head to the end of the exchange; relation: the call's request, its amendments included; before that, none. |
+| `out` | replay | `self.s().out` | `state_match` | `out`: when: the body is being sent; relation: with `direct`, what the writer has left of the declared body, or for chunked a run of whole chunks, ended exactly if the writer has ended (`BodyWriter::stands`). |
+| `direct` | replay | `self.s().direct` | `state_match` | `direct`: when: as `out`; relation: as `out`, and zero for chunked. |
+| `sent` | replay | `self.s().sent` | `state_match` | `sent`: when: before the response is awaited; relation: false; after it, true unless `refusal` is present. |
+| `refusal` | replay | `self.s().refusal` | `state_match` | `refusal`: when: always; relation: present only with a reason to close. |
+| `forced` | code | `self.force_recv_body` | | |
+| `taken` | replay | `self.s().taken` | `state_match` | `taken`: when: always; relation: none in the code, which reports the octets used and forgets them. |
+| `interims` | replay | `self.s().interims` | `state_match` | `interims`: when: always; relation: as `taken`. |
+| `last` | replay | `self.s().last` | `state_match` | `last`: when: a reader is set; relation: present, with the status the call holds; otherwise absent. |
+| `framing` | replay | `self.s().framing` | `state_match` | `framing`: when: a reader is set; relation: the reader's mode (`BodyReader::stands`). |
+| `cut` | replay | `self.s().cut` | `state_match` | `cut`: when: a reader is set; relation: true only with an empty framing and a reason to close. |
+| `raw` | replay | `self.s().raw` | `state_match` | `raw`: when: a reader is set; relation: the reader stands after exactly these octets (`BodyReader::stands`). |
+| `body` | replay | `self.s().body` | `state_match` | `body`: when: always; relation: the content in `raw`. |
+| `over` | replay | `self.s().over` | `state_match` | `over`: when: the exchange has ended; relation: the opposite of having a reason to close; otherwise absent. |
+trusted manifest ok: 0 trusted items in 0 lines, all listed with a reason
+trusted manifest ok: 0 trusted items in 0 lines, all listed with a reason
+ghost fields: 5 in 1 cases, every one with a kind
+io boundary: 2 record fields, 7 extensions, 2 fresh records, 8 calls of listed crossings, 0 raw hand-overs, 0 row-tagged readings over 1 case(s) (ureq); not yet on IoRec: none; no violation
