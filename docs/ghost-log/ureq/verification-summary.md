@@ -32,10 +32,9 @@ An exchange that stops early, on an error or because the caller stops, is covere
 
 ## Results
 
-Run on 2026-12-23 with Verus 0.2026.12.20.7c69201. The logs are in [evidence/](evidence/). `check.sh`, `diff.sh`, `port_diff.sh` and
-`recovery.sh` ran on the code of this repository's first commit. The controls, public and private, ran just before the last change to
-that code, which split one proof in [chunked.rs](../../../src/protocol/Http1/chunked.rs) to make it cheaper and changed no statement. A
-rerun of the controls is under way.
+Run on 2026-12-23 with Verus 0.2026.12.20.7c69201. The logs are in [evidence/](evidence/). Everything ran on the same code, whose `src/`
+and `scripts/` are those of this repository. The commit the logs name, `1ae2225`, is in the working repository, which is not public; it
+differs from this one only in documents.
 
 - `check.sh`: 621 verified, 0 errors; no trusted items.
 - `negative_controls.py`: 156 wrong versions rejected, each with the error it names, and one alternative fix accepted.

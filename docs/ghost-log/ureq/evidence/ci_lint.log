@@ -1,4 +1,4 @@
 JOB      RESULT     TIME   LOG
-lint     pass        36s   WORK/ureq-proto/reflex/ci-local/20261223-093335/lint.log
-logs: WORK/ureq-proto/reflex/ci-local/20261223-093335
+lint     pass        70s   WORK/ureq-proto/reflex/ci-local/20261223-183936/lint.log
+logs: WORK/ureq-proto/reflex/ci-local/20261223-183936
 CI (local): all green

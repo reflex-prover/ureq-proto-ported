@@ -3,8 +3,8 @@ Verus
   Profile: release
   Platform: linux_x86_64
   Toolchain: 1.100.1-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
-reflex 19bcba74d772719fc04b895512fc6cde66dba3d9
-case 8f94ba3b167b92e2d52e997ee46835f6f5a601ab
+reflex c7ccd6d1f5058647e57bd0b5d09516e617fb9489
+case 1ae222518b3c0e994eb990c0126adce73b086109
 
 === a request head goes out with no record
 (verified only ports::ureq::client::sendreq)
@@ -432,7 +432,7 @@ note: function body check: not all errors may have been reported; rerun with a h
 506 | | ) -> (r: Stage)
     | |______________^
 
-verification results:: 618 verified, 2 errors
+verification results:: 619 verified, 2 errors
 error: aborting due to 3 previous errors
 
 
@@ -937,7 +937,7 @@ error: postcondition not satisfied
 324 | |         }
     | |_________- at the end of the function body
 
-verification results:: 615 verified, 5 errors
+verification results:: 616 verified, 5 errors
 error: aborting due to 6 previous errors
 
 
@@ -946,34 +946,6 @@ error: aborting due to 6 previous errors
 -Version::HTTP_10 => framing::Version::V10,
 +Version::HTTP_10 => framing::Version::V11,
 exit 1
-error: postcondition not satisfied
-   --> cases/ureq-proto-ported/src/ports/ureq/exec_bridge.rs:234:9
-    |
-217 | pub proof fn views_fixed(q: Request, r: Response, l: Line, v: Seq<Line>, m: super::http::Method)
-    | ------------------------------------------------------------------------------------------------ at the end of the function body
-...
-234 |         (super::http::Version::HTTP_10)@ is V10, (super::http::Version::HTTP_11)@ is V11,
-    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
-
-error: postcondition not satisfied
-   --> cases/ureq-proto-ported/src/ports/ureq/client/recvresp.rs:192:13
-    |
-192 | /             r matches Ok(Some(p)) ==> p.0 <= input@.len() && {
-193 | |                 let b = input@.take(p.0 as int);
-194 | |                 let g = grammar(host);
-195 | |                 &&& self.inner == (Inner { state: self.inner.state, ..old(self).inner })
-...   |
-205 | |             },
-    | |_____________^ failed this postcondition
-206 | /     {
-207 | |         // ~3k for 100 headers
-208 | |         let (input_used, response) = match try_parse_response(host, input, MAX_RESPONSE_HEADERS)? {
-209 | |             Some(v) => v,
-...   |
-280 | |         Ok(Some((input_used, response)))
-281 | |     }
-    | |_____- at the end of the function body
-
 error: postcondition not satisfied
    --> cases/ureq-proto-ported/src/ports/ureq/parser.rs:102:9
     |
@@ -1003,7 +975,35 @@ error: postcondition not satisfied
 230 | | }
     | |_- at the end of the function body
 
-verification results:: 616 verified, 4 errors
+error: postcondition not satisfied
+   --> cases/ureq-proto-ported/src/ports/ureq/exec_bridge.rs:234:9
+    |
+217 | pub proof fn views_fixed(q: Request, r: Response, l: Line, v: Seq<Line>, m: super::http::Method)
+    | ------------------------------------------------------------------------------------------------ at the end of the function body
+...
+234 |         (super::http::Version::HTTP_10)@ is V10, (super::http::Version::HTTP_11)@ is V11,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+
+error: postcondition not satisfied
+   --> cases/ureq-proto-ported/src/ports/ureq/client/recvresp.rs:192:13
+    |
+192 | /             r matches Ok(Some(p)) ==> p.0 <= input@.len() && {
+193 | |                 let b = input@.take(p.0 as int);
+194 | |                 let g = grammar(host);
+195 | |                 &&& self.inner == (Inner { state: self.inner.state, ..old(self).inner })
+...   |
+205 | |             },
+    | |_____________^ failed this postcondition
+206 | /     {
+207 | |         // ~3k for 100 headers
+208 | |         let (input_used, response) = match try_parse_response(host, input, MAX_RESPONSE_HEADERS)? {
+209 | |             Some(v) => v,
+...   |
+280 | |         Ok(Some((input_used, response)))
+281 | |     }
+    | |_____- at the end of the function body
+
+verification results:: 617 verified, 4 errors
 error: aborting due to 4 previous errors
 
 
@@ -1041,7 +1041,7 @@ note: recommendation not met
     |
     = note: recommendation not met
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -1086,7 +1086,7 @@ error: postcondition not satisfied
 98 |     if s.sent { same_request(s, t); }
    |     --------------------------------- at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -1104,7 +1104,7 @@ error: postcondition not satisfied
 98 |     if s.sent { same_request(s, t); }
    |     --------------------------------- at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -1147,7 +1147,7 @@ error: aborting due to 1 previous error
 
         if !send_body && info.body_mode.has_body() {
 exit 0
-verification results:: 620 verified, 0 errors
+verification results:: 621 verified, 0 errors
 
 === the end-to-end theorem without theorem_log_refines
 (verified only ports::ureq::exec_bridge)
@@ -1765,7 +1765,7 @@ error: postcondition not satisfied
 457 | | }
     | |_- at the end of the function body
 
-verification results:: 619 verified, 2 errors
+verification results:: 620 verified, 2 errors
 error: aborting due to 2 previous errors
 
 
@@ -1812,7 +1812,7 @@ error: postcondition not satisfied
 262 |     assert forall|l: (Bytes, Bytes), v: Seq<(Bytes, Bytes)>| #[trigger] named(seq![l] + v) == if l.0.len() == 0 { Seq::empty() } else { seq![l] + named(v) } by {
     |     ------ at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -1907,7 +1907,7 @@ error: postcondition not satisfied
 304 |       me.read(input, output)
     |       ---------------------- at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error; 1 warning emitted
 
 
@@ -1959,7 +1959,7 @@ error: postcondition not satisfied
 601 | | }
     | |_- at the end of the function body
 
-verification results:: 618 verified, 2 errors
+verification results:: 619 verified, 2 errors
 error: aborting due to 2 previous errors
 
 
@@ -1988,7 +1988,7 @@ error: postcondition not satisfied
 611 |       fn parse(&self, input: &[u8], max_headers: usize) -> (r: Result<Status, Error>) { self.0.parse(input, max_headers) }
     |                                                                                         -------------------------------- at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -2119,7 +2119,7 @@ error: postcondition not satisfied
 262 |     assert forall|l: (Bytes, Bytes), v: Seq<(Bytes, Bytes)>| #[trigger] named(seq![l] + v) == if l.0.len() == 0 { Seq::empty() } el...
     |     ------ at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -2173,16 +2173,13 @@ error: postcondition not satisfied
 407 |     me.proceed()
     |     ------------ at the end of the function body
 
-error: precondition not satisfied
-   --> cases/ureq-proto-ported/src/ports/ureq/exec_bridge.rs:695:29
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> cases/ureq-proto-ported/src/ports/ureq/exec_bridge.rs:661:1
     |
-695 |             o.reuse = Some(!c.must_close_connection());
-    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^
-    |
-   ::: cases/ureq-proto-ported/src/ports/ureq/client/mod.rs:369:18
-    |
-369 |         requires self.inner.over(),
-    |                  ----------------- failed precondition
+661 | / fn on_redirect<F: Fn(&Uri, &HeaderValue) -> Result<Uri, Error>>(
+662 | |     join: &F, c: Call<Redirect>, o: &mut Outcome, op: &Op, Ghost(g): Ghost<Grammar>, Ghost(whole): Ghost<Bytes>, Ghost(q): Ghost<...
+663 | | ) -> (r: (Stage, Option<Call<Prepare>>))
+    | |_______________________________________^
 
 error: postcondition not satisfied
    --> cases/ureq-proto-ported/src/ports/ureq/exec_bridge.rs:671:9
@@ -2199,15 +2196,18 @@ error: postcondition not satisfied
 699 | |     }
     | |_____- at the end of the function body
 
-note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-   --> cases/ureq-proto-ported/src/ports/ureq/exec_bridge.rs:661:1
+error: precondition not satisfied
+   --> cases/ureq-proto-ported/src/ports/ureq/exec_bridge.rs:695:29
     |
-661 | / fn on_redirect<F: Fn(&Uri, &HeaderValue) -> Result<Uri, Error>>(
-662 | |     join: &F, c: Call<Redirect>, o: &mut Outcome, op: &Op, Ghost(g): Ghost<Grammar>, Ghost(whole): Ghost<Bytes>, Ghost(q): Ghost<...
-663 | | ) -> (r: (Stage, Option<Call<Prepare>>))
-    | |_______________________________________^
+695 |             o.reuse = Some(!c.must_close_connection());
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+   ::: cases/ureq-proto-ported/src/ports/ureq/client/mod.rs:369:18
+    |
+369 |         requires self.inner.over(),
+    |                  ----------------- failed precondition
 
-verification results:: 618 verified, 2 errors
+verification results:: 619 verified, 2 errors
 error: aborting due to 3 previous errors
 
 
@@ -2257,7 +2257,7 @@ error: postcondition not satisfied
 699 | |     }
     | |_____- at the end of the function body
 
-verification results:: 618 verified, 2 errors
+verification results:: 619 verified, 2 errors
 error: aborting due to 2 previous errors
 
 
@@ -2306,7 +2306,7 @@ error: postcondition not satisfied
 158 | |     }
     | |_____- at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -2322,17 +2322,6 @@ error: aborting due to 1 previous error
 +    &&& s.out.len() <= o.body_out@.len() &&
 exit 1
 error: postcondition not satisfied
-  --> cases/ureq-proto-ported/src/ports/ureq/client/sendbody.rs:25:13
-   |
-25 | /             r matches Ok(n) ==> n.0 <= input@.len() && n.1 <= output@.len()
-26 | |                 && writes_on(old(self).inner.state.writer, self.inner.state.writer, input@, n.0 as int, output@.take(n.1 as int))
-27 | |                 && exists|k: int| 0 <= k <= n.1 && self.inner.journal.did(old(self).inner.journal, Event::Write(#[trigger] output@.take(k))),
-   | |____________________________________________________________________________________________________________________________________________^ failed this postcondition
-...
-64 |           Ok((input_used, output.len()))
-   |           ------------------------------ at the end of the function body
-
-error: postcondition not satisfied
    --> cases/ureq-proto-ported/src/ports/ureq/published.rs:198:9
     |
 198 | /         r matches Ok(n) ==> n.0 <= input@.len() && n.1 <= output@.len()
@@ -2343,7 +2332,18 @@ error: postcondition not satisfied
 203 |       me.write(input, output)
     |       ----------------------- at the end of the function body
 
-verification results:: 618 verified, 2 errors
+error: postcondition not satisfied
+  --> cases/ureq-proto-ported/src/ports/ureq/client/sendbody.rs:25:13
+   |
+25 | /             r matches Ok(n) ==> n.0 <= input@.len() && n.1 <= output@.len()
+26 | |                 && writes_on(old(self).inner.state.writer, self.inner.state.writer, input@, n.0 as int, output@.take(n.1 as int))
+27 | |                 && exists|k: int| 0 <= k <= n.1 && self.inner.journal.did(old(self).inner.journal, Event::Write(#[trigger] output@.take(k))),
+   | |____________________________________________________________________________________________________________________________________________^ failed this postcondition
+...
+64 |           Ok((input_used, output.len()))
+   |           ------------------------------ at the end of the function body
+
+verification results:: 619 verified, 2 errors
 error: aborting due to 2 previous errors
 
 
@@ -2758,7 +2758,7 @@ error: postcondition not satisfied
 482 | |         },
     | |_________^ failed this postcondition
 
-verification results:: 621 verified, 2 errors
+verification results:: 622 verified, 2 errors
 error: aborting due to 3 previous errors
 
 
@@ -2857,7 +2857,7 @@ note: function body check: not all errors may have been reported; rerun with a h
 57 | |     ) -> (r: Result<(usize, Option<Response>), Error>)
    | |_____________________________________________________^
 
-verification results:: 618 verified, 2 errors
+verification results:: 619 verified, 2 errors
 error: aborting due to 3 previous errors
 
 
@@ -2893,7 +2893,7 @@ error: postcondition not satisfied
 611 |       fn parse(&self, input: &[u8], max_headers: usize) -> (r: Result<Status, Error>) { self.0.parse(input, max_headers) }
     |                                                                                         -------------------------------- at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -2992,7 +2992,7 @@ note: function body check: not all errors may have been reported; rerun with a h
 52 | |     ) -> (r: Result<(usize, Option<Response>), Error>)
    | |_____________________________________________________^
 
-verification results:: 618 verified, 2 errors
+verification results:: 619 verified, 2 errors
 error: aborting due to 3 previous errors
 
 
@@ -3047,7 +3047,7 @@ error: postcondition not satisfied
 601 | | }
     | |_- at the end of the function body
 
-verification results:: 618 verified, 2 errors
+verification results:: 619 verified, 2 errors
 error: aborting due to 2 previous errors
 
 
@@ -3109,7 +3109,7 @@ error: postcondition not satisfied
 415 |     ensures can(m.journal.grammar(), m.s(), e),
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
 
-verification results:: 617 verified, 3 errors
+verification results:: 618 verified, 3 errors
 error: aborting due to 3 previous errors
 
 
@@ -3131,15 +3131,6 @@ error: aborting due to 3 previous errors
 +        &&& self.base() && (!s.sent ==> self.closes()) && (s.refusal is Some ==> self.closes())
 
 exit 1
-error: postcondition not satisfied
-   --> cases/ureq-proto-ported/src/ports/ureq/client/recvresp.rs:415:13
-    |
-413 | proof fn may_answer(a: Inner, m: Inner, e: Event, h: Head)
-    |       ---------------------------------------------------- at the end of the function body
-414 |     requires noted(a, m, e, h),
-415 |     ensures can(m.journal.grammar(), m.s(), e),
-    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
-
 error: postcondition not satisfied
    --> cases/ureq-proto-ported/src/ports/ureq/client/await100.rs:37:13
     |
@@ -3168,7 +3159,16 @@ error: postcondition not satisfied
 133 | |         }
     | |_________- at the end of the function body
 
-verification results:: 617 verified, 3 errors
+error: postcondition not satisfied
+   --> cases/ureq-proto-ported/src/ports/ureq/client/recvresp.rs:415:13
+    |
+413 | proof fn may_answer(a: Inner, m: Inner, e: Event, h: Head)
+    |       ---------------------------------------------------- at the end of the function body
+414 |     requires noted(a, m, e, h),
+415 |     ensures can(m.journal.grammar(), m.s(), e),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+
+verification results:: 618 verified, 3 errors
 error: aborting due to 3 previous errors
 
 
@@ -3219,7 +3219,7 @@ error: postcondition not satisfied
 611 |       fn parse(&self, input: &[u8], max_headers: usize) -> (r: Result<Status, Error>) { self.0.parse(input, max_headers) }
     |                                                                                         -------------------------------- at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -3274,7 +3274,7 @@ error: postcondition not satisfied
 178 | |     }
     | |_____- at the end of the function body
 
-verification results:: 618 verified, 2 errors
+verification results:: 619 verified, 2 errors
 error: aborting due to 2 previous errors
 
 
@@ -3324,7 +3324,7 @@ error: precondition not satisfied
 130 | ...   requires arrived(a, old(self).inner, e, response@), e matches Event::Final(b, _, _) ==> b == bytes@, e matches Event::Cut(b, ...
     |                ----------------------------------------- failed precondition
 
-verification results:: 618 verified, 2 errors
+verification results:: 619 verified, 2 errors
 error: aborting due to 2 previous errors
 
 
@@ -3349,7 +3349,7 @@ error: postcondition not satisfied
 491 |         follows(k, before, after) == (after == if k == 307 || k == 308 || before is HEAD || before is QUERY && (k == 301 || k == 302) { before } else { Method::GET }),
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -3439,7 +3439,7 @@ error: postcondition not satisfied
 496 | |             && (u.https == w.https || w.https == Some(true))),
     | |_____________________________________________________________^ failed this postcondition
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -3493,6 +3493,15 @@ error: postcondition not satisfied
     | |_____- at the end of the function body
 
 error: postcondition not satisfied
+   --> cases/ureq-proto-ported/src/ports/ureq/published.rs:488:9
+    |
+486 | proof fn values_fixed(n: u16, v: HeaderValue, m: HeaderMap, h: HeaderName, u: Uri, w: Uri, before: Method, after: Method, k: nat)
+    |       --------------------------------------------------------------------------------------------------------------------------- at the end of the function body
+487 |     ensures
+488 |         StatusCode(n)@ == n, v@ == v.0@, m@ == super::http::fields(m.0@),
+    |         ^^^^^^^^^^^^^^^^^^^ failed this postcondition
+
+error: postcondition not satisfied
    --> cases/ureq-proto-ported/src/ports/ureq/client/recvresp.rs:150:13
     |
 150 |               self.inner.status == Some(StatusCode(response.status.0)),
@@ -3530,16 +3539,7 @@ error: precondition not satisfied
 420 |     requires noted(a, m, e, h), z == (Inner { journal: z.journal, ..m }), z.journal.did(m.journal, e),
     |              ----------------- failed precondition
 
-error: postcondition not satisfied
-   --> cases/ureq-proto-ported/src/ports/ureq/published.rs:488:9
-    |
-486 | proof fn values_fixed(n: u16, v: HeaderValue, m: HeaderMap, h: HeaderName, u: Uri, w: Uri, before: Method, after: Method, k: nat)
-    |       --------------------------------------------------------------------------------------------------------------------------- at the end of the function body
-487 |     ensures
-488 |         StatusCode(n)@ == n, v@ == v.0@, m@ == super::http::fields(m.0@),
-    |         ^^^^^^^^^^^^^^^^^^^ failed this postcondition
-
-verification results:: 617 verified, 4 errors
+verification results:: 618 verified, 4 errors
 error: aborting due to 5 previous errors
 
 
@@ -3564,7 +3564,7 @@ error: postcondition not satisfied
 490 |         redirects(k) == (300 <= k <= 399 && k != 304),
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -3761,6 +3761,15 @@ error: aborting due to 2 previous errors
 
 exit 1
 error: postcondition not satisfied
+   --> cases/ureq-proto-ported/src/ports/ureq/published.rs:444:9
+    |
+426 | proof fn journals_fixed(i: Inner, j: Journal, old: Journal, e: Event, b: Bytes)
+    |       ------------------------------------------------------------------------- at the end of the function body
+...
+444 |         j.refused(old, b) == exists|k: int, h: Head| 0 <= k <= b.len() && #[trigger] j.did(old, Event::Refuse(b.take(k), h)),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+
+error: postcondition not satisfied
    --> cases/ureq-proto-ported/src/ports/ureq/client/recvresp.rs:415:13
     |
 413 | proof fn may_answer(a: Inner, m: Inner, e: Event, h: Head)
@@ -3784,16 +3793,7 @@ error: postcondition not satisfied
 139 | |         }
     | |_________- at the end of the function body
 
-error: postcondition not satisfied
-   --> cases/ureq-proto-ported/src/ports/ureq/published.rs:444:9
-    |
-426 | proof fn journals_fixed(i: Inner, j: Journal, old: Journal, e: Event, b: Bytes)
-    |       ------------------------------------------------------------------------- at the end of the function body
-...
-444 |         j.refused(old, b) == exists|k: int, h: Head| 0 <= k <= b.len() && #[trigger] j.did(old, Event::Refuse(b.take(k), h)),
-    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
-
-verification results:: 617 verified, 3 errors
+verification results:: 618 verified, 3 errors
 error: aborting due to 3 previous errors
 
 
@@ -3913,7 +3913,7 @@ error: precondition not satisfied
 123 |             old(self).inv(), can(old(self).grammar(), old(self).state(), e),
     |                              ---------------------------------------------- failed precondition
 
-verification results:: 617 verified, 3 errors
+verification results:: 618 verified, 3 errors
 error: aborting due to 4 previous errors
 
 
@@ -3953,7 +3953,7 @@ note: recommendation not met: value may be out of range of the target type (use 
 505 | ...   SenderMode::Sized(left) => sent == input.take(used) && z.mode == SenderMode::Sized((left - used) as u64) && z.ended == (a.end...
     |                                                                                          ^^^^^^^^^^^^^
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -4008,7 +4008,7 @@ error: postcondition not satisfied
 565 | |             (fields::last_of(fields::split(l.1@)) matches Some(e) && fields::same_token(e, fields::chunked_token())))),
     | |______________________________________________________________________________________________________________________^ failed this postcondition
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -4050,7 +4050,7 @@ error: postcondition not satisfied
 565 | |             (fields::last_of(fields::split(l.1@)) matches Some(e) && fields::same_token(e, fields::chunked_token())))),
     | |______________________________________________________________________________________________________________________^ failed this postcondition
 
-verification results:: 620 verified, 1 errors
+verification results:: 621 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -4192,7 +4192,7 @@ note: function body check: not all errors may have been reported; rerun with a h
 52 | |     ) -> (r: Result<(usize, Option<Response>), Error>)
    | |_____________________________________________________^
 
-verification results:: 617 verified, 3 errors
+verification results:: 618 verified, 3 errors
 error: aborting due to 4 previous errors
 
 
@@ -4217,7 +4217,7 @@ error: postcondition not satisfied
 572 | |             header::CONTENT_LENGTH), header::TRANSFER_ENCODING),
     | |_______________________________________________________________^ failed this postcondition
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -4312,7 +4312,7 @@ error: precondition not satisfied
 227 |     requires lines_ok(a), b == a || forall|i: int| 0 <= i < b.len() ==> a.contains(#[trigger] b[i]),
     |                           ------------------------------------------------------------------------- failed precondition
 
-verification results:: 621 verified, 1 errors
+verification results:: 622 verified, 1 errors
 error: aborting due to 2 previous errors
 
 
@@ -4373,7 +4373,7 @@ error: precondition not satisfied
 212 |         forall|i: int| 0 <= i < a.len() ==> !(#[trigger] a[i]).0.same(header::CONTENT_LENGTH),
     |         ------------------------------------------------------------------------------------- failed precondition
 
-verification results:: 621 verified, 1 errors
+verification results:: 622 verified, 1 errors
 error: aborting due to 2 previous errors
 
 
@@ -4431,7 +4431,7 @@ error: postcondition not satisfied
 337 | |         }
     | |_________- at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 2 previous errors
 
 
@@ -4488,7 +4488,7 @@ error: assertion failed
 122 |         proof { if e is Cut { assert(b =~= input@); } }
     |                                      ^^^^^^^^^^^^ assertion failed
 
-verification results:: 620 verified, 1 errors
+verification results:: 621 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -4541,7 +4541,7 @@ error: postcondition not satisfied
 611 |     fn parse(&self, input: &[u8], max_headers: usize) -> (r: Result<Status, Error>) { self.0.parse(input, max_headers) }
     |                                                                                       -------------------------------- at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -4630,7 +4630,7 @@ note: function body check: not all errors may have been reported; rerun with a h
 41 |     pub fn write(&mut self, output: &mut [u8]) -> (r: Result<usize, Error>)
    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-verification results:: 622 verified, 1 errors
+verification results:: 623 verified, 1 errors
 error: aborting due to 2 previous errors
 
 
@@ -4657,7 +4657,7 @@ error: postcondition not satisfied
 496 | |             && (u.https == w.https || w.https == Some(true))),
     | |_____________________________________________________________^ failed this postcondition
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -4712,7 +4712,7 @@ error: precondition not satisfied
 529 |     requires in_chunks(s, g),
     |              --------------- failed precondition
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 2 previous errors
 
 
@@ -4869,7 +4869,7 @@ error: postcondition not satisfied
 178 | |     }
     | |_____- at the end of the function body
 
-verification results:: 618 verified, 2 errors
+verification results:: 619 verified, 2 errors
 error: aborting due to 2 previous errors
 
 
@@ -4923,7 +4923,7 @@ error: postcondition not satisfied
 177 | |     }
     | |_____- at the end of the function body
 
-verification results:: 618 verified, 2 errors
+verification results:: 619 verified, 2 errors
 error: aborting due to 2 previous errors
 
 
@@ -5010,7 +5010,7 @@ error: precondition not satisfied
 123 |             old(self).inv(), can(old(self).grammar(), old(self).state(), e),
     |                              ---------------------------------------------- failed precondition
 
-verification results:: 617 verified, 3 errors
+verification results:: 618 verified, 3 errors
 error: aborting due to 4 previous errors
 
 
@@ -5154,7 +5154,7 @@ error: postcondition not satisfied
 611 |       fn parse(&self, input: &[u8], max_headers: usize) -> (r: Result<Status, Error>) { self.0.parse(input, max_headers) }
     |                                                                                         -------------------------------- at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -5240,7 +5240,7 @@ note: recommendation not met
     |
     = note: recommendation not met
 
-verification results:: 618 verified, 2 errors
+verification results:: 619 verified, 2 errors
 error: aborting due to 4 previous errors
 
 
@@ -5301,7 +5301,7 @@ note: function body check: not all errors may have been reported; rerun with a h
 26 |     pub fn try_read_100<H: HeadParser>(&mut self, host: &H, input: &[u8]) -> (r: Result<usize, Error>)
    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 2 previous errors
 
 
@@ -5396,7 +5396,7 @@ note: function body check: not all errors may have been reported; rerun with a h
 52 | |     ) -> (r: Result<(usize, Option<Response>), Error>)
    | |_____________________________________________________^
 
-verification results:: 617 verified, 3 errors
+verification results:: 618 verified, 3 errors
 error: aborting due to 4 previous errors
 
 
@@ -5452,7 +5452,7 @@ error: postcondition not satisfied
 262 |     assert forall|l: (Bytes, Bytes), v: Seq<(Bytes, Bytes)>| #[trigger] named(seq![l] + v) == if l.0.len() == 0 { Seq::empty() } el...
     |     ------ at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -5500,7 +5500,7 @@ error: assertion failed
 262 | ...ytes)>| #[trigger] named(seq![l] + v) == if l.0.len() == 0 { Seq::empty() } else { seq![l] + named(v) } by {
     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -5556,7 +5556,7 @@ error: postcondition not satisfied
 262 |     assert forall|l: (Bytes, Bytes), v: Seq<(Bytes, Bytes)>| #[trigger] named(seq![l] + v) == if l.0.len() == 0 { Seq::empty() } el...
     |     ------ at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -5614,7 +5614,7 @@ error: postcondition not satisfied
 262 |     assert forall|l: (Bytes, Bytes), v: Seq<(Bytes, Bytes)>| #[trigger] named(seq![l] + v) == if l.0.len() == 0 { Seq::empty() } el...
     |     ------ at the end of the function body
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -5662,7 +5662,7 @@ error: assertion failed
 262 | ...ytes)>| #[trigger] named(seq![l] + v) == if l.0.len() == 0 { Seq::empty() } else { seq![l] + named(v) } by {
     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -5855,7 +5855,7 @@ error: precondition not satisfied
 644 |     requires in_chunks(s, g),
     |              --------------- failed precondition
 
-verification results:: 625 verified, 1 errors
+verification results:: 626 verified, 1 errors
 error: aborting due to 2 previous errors
 
 
@@ -5924,7 +5924,7 @@ error: postcondition not satisfied
 239 |         Ok(())
     |         ------ at the end of the function body
 
-verification results:: 621 verified, 1 errors
+verification results:: 622 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -5993,7 +5993,7 @@ error: postcondition not satisfied
 239 |         Ok(())
     |         ------ at the end of the function body
 
-verification results:: 621 verified, 1 errors
+verification results:: 622 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -6067,7 +6067,7 @@ error: postcondition not satisfied
 515 |         strict(c) == (c.data.len() > 0 && chunked::all_hex(c.line) && chunked::hex(c.line) == c.data.len()),
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
 
-verification results:: 621 verified, 1 errors
+verification results:: 622 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -6109,7 +6109,7 @@ error: postcondition not satisfied
 512 |         last_chunk() == seq![0x30u8, 0x0d, 0x0a, 0x0d, 0x0a],
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
@@ -6258,7 +6258,7 @@ note: function body check: not all errors may have been reported; rerun with a h
 41 |     pub fn write(&mut self, output: &mut [u8]) -> (r: Result<usize, Error>)
    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-verification results:: 622 verified, 1 errors
+verification results:: 623 verified, 1 errors
 error: aborting due to 2 previous errors
 
 
@@ -6289,7 +6289,7 @@ error: postcondition not satisfied
 516 |         a.body_left() == (a.mode is Chunked || (a.mode matches SenderMode::Sized(n) && n > 0)),
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
 
-verification results:: 619 verified, 1 errors
+verification results:: 620 verified, 1 errors
 error: aborting due to 1 previous error
 
 
